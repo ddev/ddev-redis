@@ -36,6 +36,15 @@ After installation, make sure to commit the `.ddev` directory to version control
 
 Redis is available inside Docker containers with `redis:6379`.
 
+`ddev redis-cli` passes arguments to `redis-cli` exactly as you type them, so quote values with spaces and globs the way your shell needs:
+
+```bash
+ddev redis-cli SET mykey "a value with spaces"
+ddev redis-cli KEYS '*'
+```
+
+Don't wrap the whole command in one string: `ddev redis-cli "SET mykey value"` sends `SET mykey value` to Redis as a single command name.
+
 ## What makes the optimized config different?
 
 The default config only uses the [redis.conf](./redis/redis.conf) file.

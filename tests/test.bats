@@ -189,9 +189,26 @@ health_checks() {
     assert_output --partial "Pass: <none>"
   fi
 
-  run ddev redis-cli "KEYS \*"
+  run ddev redis-cli KEYS '*'
   assert_success
   assert_output ""
+
+  # arguments with spaces and globs reach redis-cli unchanged
+  run ddev redis-cli SET quoting-test "a b"
+  assert_success
+  assert_output "OK"
+
+  run ddev redis-cli GET quoting-test
+  assert_success
+  assert_output "a b"
+
+  run ddev redis-cli KEYS '*'
+  assert_success
+  assert_output "quoting-test"
+
+  run ddev redis-cli DEL quoting-test
+  assert_success
+  assert_output "1"
 
   # populate 10000 keys
   echo '' > keys.txt
