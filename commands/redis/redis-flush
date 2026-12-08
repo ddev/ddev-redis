@@ -4,9 +4,6 @@
 ## Description: Flush all cache inside the Redis container
 ## Usage: redis-flush
 ## Example: "ddev redis-flush"
+## ExecRaw: true
 
-if [ -f /etc/redis/conf/security.conf ]; then
-  redis-cli -p 6379 -h "${REDIS_HOSTNAME:-redis}" -a redis --no-auth-warning FLUSHALL ASYNC
-else
-  redis-cli -p 6379 -h "${REDIS_HOSTNAME:-redis}" FLUSHALL ASYNC
-fi
+exec "$(dirname "$0")/redis-cli" FLUSHALL ASYNC
