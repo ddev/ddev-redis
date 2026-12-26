@@ -12,8 +12,7 @@ services:
     expose:
       - 6379
     volumes:
-      - ".:/mnt/ddev_config"
-      - "ddev-global-cache:/mnt/ddev-global-cache"
+      - ".:/mnt/ddev_config:ro"
       - "./redis:/etc/redis/conf"
       - "redis:/data"
     command: /etc/redis/conf/redis.conf
