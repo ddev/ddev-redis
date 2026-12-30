@@ -52,15 +52,16 @@ function change_hostname() {
 }
 
 function cleanup() {
+  # This finds the volume in docker-compose.redis.yaml, so run it before removing the files
+  local output
+  if ! output=$(ddev utility delete-volume redis --yes 2>&1) && [[ "$output" != *"No volume"* ]]; then
+    echo >&2 "$output"
+    exit 3
+  fi
+
   rm -f "$DDEV_APPROOT/.ddev/.env.redis"
   rm -rf "$DDEV_APPROOT/.ddev/redis/"
   rm -f "$DDEV_APPROOT/.ddev/docker-compose.redis.yaml" "$DDEV_APPROOT/.ddev/docker-compose.redis_extra.yaml"
-
-  redis_volume="ddev-$(ddev status -j | docker run -i --rm ddev/ddev-utilities jq -r '.raw.name')_redis"
-  if docker volume ls -q | grep -qw "$redis_volume"; then
-    ddev stop
-    docker volume rm "$redis_volume"
-  fi
 }
 
 function check_docker_image() {
